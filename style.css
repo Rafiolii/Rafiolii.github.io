@@ -307,3 +307,149 @@ h2 { font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.03em; }
   .flow .note { display: none; }
   .bar nav a { font-size: 13px; }
 }
+
+/* =========================================================
+   DORFic+ : more light, gloss, glass and HUD detail
+   ========================================================= */
+
+/* daylight dot grid behind the hero */
+.hero {
+  background:
+    radial-gradient(ellipse 55% 65% at 82% 18%, #ffffff 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(circle, rgba(22,24,27,.09) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--day);
+}
+.hero > .hero-text, .hero > .hero-art { position: relative; z-index: 1; }
+.hero-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+/* orange sun flare top-right */
+.hero-fx .sun {
+  position: absolute; right: 6%; top: -12%; width: 46vw; height: 46vw; max-width: 720px; max-height: 720px;
+  background:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 6%, rgba(255,170,110,.55) 14%, rgba(255,90,10,.18) 34%, rgba(255,90,10,0) 62%);
+  filter: blur(2px);
+}
+
+/* light streaks sweeping across */
+.hero-fx .streak {
+  position: absolute; left: 38%; width: 90%; height: 2px; transform: rotate(-24deg); transform-origin: left center;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,90,10,0) 20%, rgba(255,90,10,.85) 55%, rgba(255,200,160,.9) 62%, rgba(255,90,10,0) 80%);
+  box-shadow: 0 0 14px rgba(255,90,10,.45);
+}
+.hero-fx .s1 { top: 96%; }
+.hero-fx .s2 { top: 104%; height: 1px; opacity: .6; }
+.hero-fx .s3 { top: 88%; height: 6px; opacity: .18; filter: blur(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fx .streak { animation: sweep 9s ease-in-out infinite; }
+  .hero-fx .s2 { animation-delay: -3s; }
+  .hero-fx .s3 { animation-delay: -6s; }
+}
+@keyframes sweep { 0%,100% { translate: -6% 0; } 50% { translate: 6% 0; } }
+
+/* HUD readouts */
+.hud {
+  position: absolute; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--steel);
+  display: flex; align-items: center; gap: 8px;
+}
+.hud::before { content: ""; width: 7px; height: 7px; border: 1.5px solid var(--orange); }
+.hud-tl { left: var(--pad); top: 22px; }
+.hud-br { right: var(--pad); bottom: 62px; color: var(--orange); }
+.hud-br::before { background: var(--orange); }
+@media (max-width: 900px) { .hud { display: none; } }
+
+/* glossy reflection under the block city */
+.hero-art svg { -webkit-box-reflect: below -40px linear-gradient(transparent 62%, rgba(255,255,255,.22)); }
+.hero-art::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -4%; height: 40px;
+  background: radial-gradient(ellipse at center, rgba(255,90,10,.28), rgba(255,90,10,0) 70%);
+  filter: blur(6px); z-index: -1;
+}
+
+/* halftone fade instead of the grey hazard stripe */
+.hero-stripe {
+  opacity: 1; height: 70px;
+  background: radial-gradient(circle, var(--orange) 1.6px, transparent 2px) 0 0 / 12px 12px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent);
+          mask-image: linear-gradient(to top, #000, transparent);
+}
+
+/* glossy 2000s button */
+.btn {
+  background: linear-gradient(180deg, #ff8a45 0%, #ff5a0a 48%, #e64c00 52%, #ff6a1f 100%);
+  border-left: none; color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 6px 18px rgba(255,90,10,.35);
+  text-shadow: 0 1px 0 rgba(0,0,0,.15);
+}
+.btn:hover { background: linear-gradient(180deg, #ff9a5c 0%, #ff6a1f 48%, #f05300 52%, #ff7a33 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 26px rgba(255,90,10,.55); }
+
+/* section headings get a glowing underline */
+.sec-head h2, .about-text h2, .contact h2, .electives-head h3 { position: relative; padding-bottom: 12px; }
+.sec-head h2::after, .about-text h2::after, .contact h2::after, .electives-head h3::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--red));
+  box-shadow: 0 0 12px rgba(255,90,10,.6);
+}
+
+/* work area: faint orange light from the side */
+.work {
+  background:
+    radial-gradient(ellipse 40% 30% at 100% 0%, rgba(255,90,10,.07), transparent 70%),
+    var(--white);
+}
+
+/* HUD corner brackets on the project art */
+.feature-art {
+  background:
+    linear-gradient(var(--orange), var(--orange)) right 10px bottom 10px / 18px 2px no-repeat,
+    linear-gradient(var(--orange), var(--orange)) right 10px bottom 10px / 2px 18px no-repeat,
+    linear-gradient(180deg, #fafaf8, var(--day));
+}
+.feature-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 35%);
+}
+
+/* glass cards */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(243,243,240,.75));
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 var(--concrete);
+}
+.card:hover {
+  background: linear-gradient(180deg, #fff, #f6f6f3);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255,90,10,.35), 0 10px 30px rgba(255,90,10,.18);
+}
+
+/* role/why box: glassy */
+.notes { background: linear-gradient(180deg, #fff, var(--day)); box-shadow: inset 0 1px 0 #fff, 0 6px 20px rgba(22,24,27,.05); }
+
+/* relay nodes glow */
+.flow li.hot::before { box-shadow: 0 0 16px rgba(255,90,10,.7); }
+.flow .pulse { box-shadow: 0 0 10px rgba(31,107,255,.8); }
+
+/* stack panel: orange top edge with glow */
+.stack { border-top-color: var(--orange); box-shadow: 0 -2px 14px rgba(255,90,10,.18); }
+
+/* contact: light streaks on the dark band */
+.contact { background:
+    radial-gradient(ellipse 50% 80% at 85% 50%, rgba(255,90,10,.18), transparent 70%),
+    var(--ink); }
+.contact::before { box-shadow: 0 0 60px rgba(255,90,10,.55); }
+.links a:hover .l-v { text-shadow: 0 0 14px rgba(255,90,10,.6); }
+
+/* logo mark glow */
+.logo-mark { box-shadow: 0 0 10px rgba(255,90,10,.6); }
+
+/* phones: keep it crisp, fewer overlapping effects */
+@media (max-width: 900px) {
+  .hero-fx .streak, .hero-art::after { display: none; }
+  .hero-art svg { -webkit-box-reflect: unset; }
+  .hero-fx .sun {
+    width: 80vw; height: 80vw; right: -15vw; top: -20vw; filter: none;
+    background: radial-gradient(circle, rgba(255,170,110,.35) 0 10%, rgba(255,90,10,.10) 35%, rgba(255,90,10,0) 62%);
+  }
+  .hero { background:
+    radial-gradient(circle, rgba(22,24,27,.07) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--day); }
+  .hero-stripe { height: 44px; }
+}
