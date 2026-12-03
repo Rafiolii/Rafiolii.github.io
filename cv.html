@@ -35,7 +35,7 @@
   .tools a { text-decoration: none; color: var(--graphite); }
   .tools a:hover { color: var(--orange); }
   .tools .right { display: flex; gap: 10px; align-items: center; }
-  .tbtn {
+  .tbtn { white-space: nowrap;
     font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; cursor: pointer;
     background: none; color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 12px;
     clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
@@ -90,9 +90,19 @@
 
   @media (max-width: 860px) {
     .sheet { width: auto; min-height: 0; margin: 16px; grid-template-columns: 1fr; }
-    .side { padding: 24px; }
+    .main { order: 1; }
+    .side { order: 2; padding: 28px 24px 34px; }
+    .side .mark { display: none; }
+    .item-head { flex-wrap: wrap; gap: 2px 12px; }
     .main { padding: 28px 24px 32px; }
     .name { font-size: 40px; }
+  }
+  @media (max-width: 420px) {
+    .sheet { margin: 0; }
+    .tools { padding: 10px 12px; font-size: 12px; }
+    .tbtn { white-space: nowrap; padding: 6px 9px; font-size: 12px; }
+    .main { padding: 24px 18px 28px; }
+    .side { padding: 24px 18px 30px; }
   }
 
   @page { size: A4; margin: 0; }
