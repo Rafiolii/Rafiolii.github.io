@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafiolii</title>
+<meta name="description" content="Rafiolii — Software Development student at Firda. Web apps, an interactive museum installation, and small server-side tools.">
+<meta name="theme-color" content="#f3f3f0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafiolii.github.io/">
+<meta property="og:title" content="Rafiolii">
+<meta property="og:description" content="Software Development student at Firda. Web apps, an interactive museum installation, and small server-side tools.">
+<meta property="og:image" content="https://rafiolii.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Rafiolii</a>
+  <nav aria-label="Main">
+    <a href="#work" data-i18n="nav.work">work</a>
+    <a href="#about" data-i18n="nav.about">about</a>
+    <a href="#contact" data-i18n="nav.contact">contact</a>
+    <a href="cv.html">cv</a>
+    <button class="lang" id="lang-toggle" type="button" aria-label="Nederlands">NL</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Software Development student · Firda · NL</p>
+      <h1>Rafiolii</h1>
+      <p class="lede" data-i18n="hero.lede">I build web apps and like knowing how things work underneath. Right now I'm helping turn a model of Heerenveen in&nbsp;1830 into something museum visitors can touch.</p>
+      <a class="btn" href="#work"><span data-i18n="hero.cta">See the work</span> <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg id="hero-svg" viewBox="-300 -290 600 510"></svg>
+    </div>
+    <div class="hero-stripe" aria-hidden="true"></div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="work">
+    <header class="sec-head">
+      <h2 data-i18n="work.title">Work</h2>
+      <p data-i18n="work.intro">Three things I've built or am building. School projects included, since that's where most of it happens.</p>
+    </header>
+
+    <!-- Museum -->
+    <article class="feature">
+      <div class="feature-art">
+        <svg id="maquette-svg" viewBox="-215 -115 430 330" role="img" aria-label="Sketch of the interactive maquette: a grid of buildings where hovering one highlights it" data-i18n-aria="museum.svg"></svg>
+        <p class="feature-caption" id="maquette-caption">Sketch of the idea. Hover or tap a building.</p>
+      </div>
+      <div class="feature-body">
+        <div class="meta">
+          <span class="chip chip-live" data-i18n="museum.status">In progress</span>
+          <span class="chip" data-i18n="museum.team">Team project · Scrum</span>
+        </div>
+        <h3 data-i18n="museum.title">Interactive maquette<br>for Museum Heerenveen</h3>
+        <p data-i18n="museum.p1">Museum Heerenveen has a physical scale model of the town as it looked in 1830. Our team pitched the museum ourselves on making it interactive.</p>
+        <p data-i18n="museum.p2">We 3D-scan the maquette ourselves and turn it into a web scene in three.js. Visitors tap a building on a touchscreen kiosk to read its story, and a beamer mirrors the screen on the wall so a group can follow along. Behind it there's a CakePHP&nbsp;5 + MySQL CMS, so museum staff can edit the content without us.</p>
+        <p data-i18n="museum.p3">The scene also has day/night lighting and weather that follow the real time outside.</p>
+        <dl class="notes">
+          <dt data-i18n="museum.roleK">My part</dt>
+          <dd data-i18n="museum.role">I build the CakePHP CMS and backend. I've also been Product Owner and Scrum Master, since we rotate those roles during the project.</dd>
+          <dt data-i18n="museum.whyK">Why three.js</dt>
+          <dd data-i18n="museum.why">We picked a web scene over Unity or Unreal. It runs in a browser, so the kiosk just opens a page. It's the same stack as the CMS. And the team already knew web tech, which mattered with a January deadline.</dd>
+        </dl>
+        <ul class="tags">
+          <li>three.js</li><li>CakePHP 5</li><li>Bootstrap</li><li>MySQL</li><li>PSR-12</li><li data-i18n="museum.scan">3D scanning</li><li>GitHub</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Relay -->
+    <article class="feature feature-flip">
+      <div class="feature-art flow-art">
+        <ol class="flow" aria-label="How the relay works" data-i18n-aria="relay.aria">
+          <li><span class="node">Trello</span><span class="note" data-i18n="relay.n1">card changes</span></li>
+          <li class="hot"><span class="node">ngrok</span><span class="note" data-i18n="relay.n2">HTTPS tunnel</span></li>
+          <li class="core"><span class="node">PHP relay</span><span class="note" data-i18n="relay.n3">school VPS · Debian</span></li>
+          <li><span class="node">Discord</span><span class="note" data-i18n="relay.n4">webhook → channel</span></li>
+        </ol>
+      </div>
+      <div class="feature-body">
+        <div class="meta">
+          <span class="chip" data-i18n="relay.chip">Side project</span>
+        </div>
+        <h3>Trello → Discord relay</h3>
+        <p data-i18n="relay.p1">A small PHP service that posts a Discord message whenever something changes on a Trello board: a card is created, moved, completed, commented on or archived.</p>
+        <p data-i18n="relay.p2">It runs on my school VPS on PHP's built-in server, kept alive by pm2. I don't own a domain, so instead of setting up a vhost and certificate it's reachable over HTTPS through a fixed ngrok URL. I tried Cloudflare Tunnel first.</p>
+        <ul class="tags">
+          <li>PHP</li><li>Webhooks</li><li>ngrok</li><li>pm2</li><li>Linux</li>
+        </ul>
+        <a class="card-link" href="https://github.com/Rafiolii/Discord-Trello-Relay"><span data-i18n="el.source">Source on GitHub</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <!-- Keuzedelen -->
+    <div class="electives">
+      <header class="electives-head">
+        <h3 data-i18n="el.title">Electives</h3>
+        <p data-i18n="el.intro">Three keuzedelen, three different stacks.</p>
+      </header>
+      <div class="cards">
+        <article class="card">
+          <span class="card-k">Web</span>
+          <h4>Website</h4>
+          <p data-i18n="el.web">A simple website in plain HTML and CSS.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li></ul>
+        </article>
+        <article class="card">
+          <span class="card-k">Game</span>
+          <h4>Platformer</h4>
+          <p data-i18n="el.game">A simple 2D platformer built in Unity.</p>
+          <ul class="tags"><li>Unity</li><li>C#</li></ul>
+        </article>
+        <article class="card">
+          <span class="card-k" data-i18n="el.mobileK">Mobile</span>
+          <h4 data-i18n="el.mobileT">Storage calculator</h4>
+          <p data-i18n="el.mobile">A small Flutter app for calculating storage sizes.</p>
+          <ul class="tags"><li>Flutter</li><li>Dart</li></ul>
+          <a class="card-link" href="https://github.com/Rafiolii/keuzendeel_converter"><span data-i18n="el.source">Source on GitHub</span> <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="about-text">
+      <h2 data-i18n="about.title">About</h2>
+      <p data-i18n="about.p1">I got into this when I was four, watching someone mod my Wii and wondering how that was even possible. That question kind of stuck.</p>
+      <p data-i18n="about.p2">These days I'm a Software Development student at Firda. Most of what I build is web stuff, PHP and CakePHP on the back end and HTML and CSS on the front, but I go wherever the problem is: a Unity game, a Flutter app, a PHP relay running on a VPS.</p>
+      <p data-i18n="about.p3">Outside school I run Minecraft servers and maintain modpacks, which mostly means reading crash logs and figuring out which two mods don't get along.</p>
+    </div>
+    <div class="stack">
+      <h3 data-i18n="stack.title">Things I've actually used</h3>
+      <dl>
+        <dt data-i18n="stack.back">Back end</dt><dd>PHP · CakePHP · MySQL</dd>
+        <dt data-i18n="stack.front">Front end</dt><dd>HTML · CSS · Bootstrap · JavaScript · three.js</dd>
+        <dt data-i18n="stack.other">Other</dt><dd>C# / Unity · Flutter / Dart</dd>
+        <dt data-i18n="stack.flow">Workflow</dt><dd>Git &amp; GitHub · Linux · Scrum</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p data-i18n="contact.intro">Email is the quickest way to reach me.</p>
+    <ul class="links">
+      <li><a href="mailto:rafaelslagt@gmail.com"><span class="l-k" data-i18n="contact.email">Email</span><span class="l-v">rafaelslagt@gmail.com</span></a></li>
+      <li><a href="https://github.com/rafiolii"><span class="l-k">GitHub</span><span class="l-v">github.com/rafiolii</span></a></li>
+      <li><a href="https://www.linkedin.com/in/rafael-slagt-ab2857245/"><span class="l-k">LinkedIn</span><span class="l-v" data-i18n="contact.li">LinkedIn profile</span></a></li>
+      <li><a href="cv.html"><span class="l-k">CV</span><span class="l-v" data-i18n="contact.cv">View or download as PDF</span></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>Rafiolii</span>
+  <span><span data-i18n="foot.country">Netherlands</span> · <span id="year">2026</span></span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
